@@ -1,0 +1,318 @@
+/* =========================================================================
+   Zahnarztpraxis am Obersee — static rebuild
+   Plain HTML/CSS, no frameworks, no JavaScript.
+   Brand colors/fonts taken from the original Elementor design.
+   ========================================================================= */
+
+:root {
+  --blue:       #4880c2;
+  --blue-dark:  #3a6aa6;
+  --accent:     #cd5c5c;
+  --ink:        #1d1d20;   /* dark headings */
+  --text:       #45474b;   /* body text     */
+  --muted:      #7c7f85;
+  --line:       #e3e7ec;
+  --bg-light:   #f5f7f9;
+  --white:      #ffffff;
+  --maxw:       1180px;
+  --pad:        24px;
+}
+
+/* ----- reset ----- */
+*,*::before,*::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Roboto", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--white);
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { color: var(--blue-dark); }
+
+/* ----- shared layout ----- */
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad); }
+section { scroll-margin-top: 84px; }
+.section { padding: 84px 0; }
+
+/* ----- section header (kicker + big heading) ----- */
+.kicker {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding-bottom: 8px;
+  margin: 0 0 22px;
+  border-bottom: 3px solid var(--accent);
+}
+.heading {
+  font-weight: 300;
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0 0 28px;
+}
+.lead { max-width: 46ch; }
+
+/* =======================================================================
+   Top contact bar
+   ======================================================================= */
+.topbar { background: linear-gradient(180deg,#eef1f4 0%,#ffffff 100%); border-bottom: 1px solid var(--line); }
+.topbar .wrap {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding-top: 18px;
+  padding-bottom: 18px;
+  flex-wrap: wrap;
+}
+.topbar__logo img { width: 150px; }
+.topbar__info { display: flex; gap: 40px; flex-wrap: wrap; margin-left: auto; }
+.info-item { display: flex; gap: 14px; align-items: flex-start; }
+.info-item svg { width: 34px; height: 34px; fill: none; stroke: var(--blue); stroke-width: 1.6; flex: none; margin-top: 2px; }
+.info-item__title { font-weight: 600; color: var(--ink); }
+.info-item p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+
+/* =======================================================================
+   Main navigation (sticky)
+   ======================================================================= */
+.nav { position: sticky; top: 0; z-index: 50; background: var(--blue); }
+.nav .wrap { display: flex; align-items: center; min-height: 64px; }
+.nav__menu { list-style: none; display: flex; gap: 6px; margin: 0 auto; padding: 0; }
+.nav__menu a {
+  display: block;
+  padding: 14px 22px;
+  color: var(--white);
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  font-size: 14px;
+  text-transform: uppercase;
+  transition: background .2s;
+}
+.nav__menu a:hover { background: rgba(255,255,255,.14); color: #fff; }
+
+/* hamburger (pure CSS) */
+.nav__toggle { display: none; }
+.nav__burger { display: none; cursor: pointer; padding: 12px 0; margin-left: auto; }
+.nav__burger span,
+.nav__burger span::before,
+.nav__burger span::after {
+  display: block; width: 26px; height: 2px; background: #fff; position: relative; transition: .25s;
+}
+.nav__burger span::before { content: ""; position: absolute; top: -8px; }
+.nav__burger span::after  { content: ""; position: absolute; top:  8px; }
+
+/* =======================================================================
+   Hero / welcome
+   ======================================================================= */
+.hero { padding: 90px 0 70px; }
+.hero__title {
+  font-weight: 300; letter-spacing: 3px; text-transform: uppercase;
+  font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.1; color: var(--ink); margin: 0 0 40px;
+}
+.hero__body { display: grid; grid-template-columns: 90px 1fr; gap: 28px; align-items: start; }
+.hero__rule { height: 2px; background: var(--ink); margin-top: 18px; }
+.hero__body p { margin: 0 0 18px; max-width: 60ch; }
+
+/* =======================================================================
+   Full-width photo banners
+   ======================================================================= */
+.banner {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+.banner::before {
+  content: ""; position: absolute; inset: 0;
+  background: rgba(20,32,48,.55);
+}
+.banner .wrap { position: relative; z-index: 1; }
+.banner .kicker { color: #fff; border-color: #fff; }
+.banner .heading { color: #fff; }
+.banner p { color: rgba(255,255,255,.92); }
+
+/* Philosophie — blue text card over photo */
+.philosophie { min-height: 360px; display: flex; align-items: center; }
+.philosophie::before { background: rgba(20,32,48,.35); }
+.card-blue {
+  background: rgba(72,128,194,.92);
+  color: #fff;
+  max-width: 460px;
+  padding: 44px 40px;
+}
+.card-blue .kicker { color: #fff; border-color: #fff; }
+.card-blue h3 {
+  margin: 0; font-weight: 300; text-transform: uppercase; letter-spacing: 1.5px;
+  font-size: 1.25rem; line-height: 1.5;
+}
+
+/* centered banner (Gerätschaften) */
+.banner--center { min-height: 320px; display: flex; align-items: center; text-align: center; }
+.banner--center .wrap { max-width: 820px; }
+.banner--center .heading { margin-bottom: 0; }
+
+/* call-to-action banners (Dentalhygiene, Notfall) */
+.banner--cta { padding: 90px 0; }
+.banner--cta .inner { max-width: 620px; }
+.banner--cta .svc-icon { width: 70px; height: 70px; margin-bottom: 24px; }
+.banner--cta.right .inner { margin-left: auto; text-align: left; }
+
+/* decorative image band */
+.band { height: 360px; background-size: cover; background-position: center; }
+
+/* =======================================================================
+   Buttons
+   ======================================================================= */
+.btn {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 14px 34px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-size: 14px;
+  border-radius: 2px;
+  transition: background .2s, transform .2s;
+}
+.btn:hover { background: #b94c4c; color: #fff; transform: translateY(-1px); }
+.btn--blue { background: var(--blue); }
+.btn--blue:hover { background: var(--blue-dark); }
+
+/* =======================================================================
+   Leistungen
+   ======================================================================= */
+.leistungen__intro {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; margin-bottom: 60px;
+}
+.leistungen__intro img { width: 100%; height: 100%; object-fit: cover; min-height: 320px; }
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border: 1px solid var(--line);
+  border-bottom: none;
+}
+.service {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 34px 22px;
+  text-align: center;
+}
+.service:nth-child(5n) { border-right: none; }
+.service img { width: 76px; height: 76px; margin: 0 auto 18px; object-fit: contain; }
+.service h3 {
+  margin: 0 0 6px; font-size: 1rem; font-weight: 600; color: var(--ink);
+  letter-spacing: .5px;
+}
+.service p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+
+/* =======================================================================
+   Über uns
+   ======================================================================= */
+.ueber__head { text-align: center; margin-bottom: 50px; }
+.ueber__head .heading { margin-bottom: 0; }
+.ueber__body { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+.ueber__photo { width: 100%; min-height: 380px; object-fit: cover; }
+.ueber__body p { margin: 0 0 18px; }
+
+/* =======================================================================
+   Schulzahnärztlicher Dienst
+   ======================================================================= */
+.schulzahn { text-align: center; background: var(--bg-light); }
+.schulzahn .svc-icon { width: 72px; height: 72px; margin: 0 auto 24px; }
+.schulzahn .inner { max-width: 720px; margin: 0 auto; }
+
+/* =======================================================================
+   Testimonials
+   ======================================================================= */
+.testimonials { background: var(--bg-light); text-align: center; }
+.testimonials__head { margin-bottom: 50px; }
+.testimonials__grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 30px; }
+.testimonial {
+  background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 38px 28px;
+  box-shadow: 0 8px 24px rgba(30,40,60,.04);
+}
+.testimonial__stars { color: #f2b01e; letter-spacing: 2px; margin-bottom: 14px; }
+.testimonial__text { font-style: italic; color: var(--text); margin: 0 0 18px; }
+.testimonial__name { font-weight: 600; color: var(--ink); }
+
+/* =======================================================================
+   Kontakt
+   ======================================================================= */
+.kontakt { padding: 90px 0; }
+.kontakt::before { background: rgba(18,28,42,.7); }
+.kontakt__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+.kontakt__logo { width: 230px; background: rgba(255,255,255,.92); padding: 18px 22px; border-radius: 4px; margin-bottom: 30px; }
+.kontakt h2.heading { font-size: 1.5rem; letter-spacing: 1px; text-transform: none; }
+.kontakt a { color: #fff; }
+.kontakt__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 26px; }
+.kontakt__cols h4 { margin: 0 0 8px; color: #fff; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: 14px; }
+.kontakt__cols p { margin: 0; font-size: 15px; line-height: 1.7; }
+.map { width: 100%; border: 0; min-height: 420px; border-radius: 4px; filter: saturate(.9); }
+
+/* =======================================================================
+   Footer
+   ======================================================================= */
+.footer { background: #161a20; color: #aeb4bd; text-align: center; padding: 30px 0; font-size: 14px; }
+.footer a { color: #cdd3db; }
+.footer__sep { margin: 0 10px; opacity: .5; }
+
+/* =======================================================================
+   Legal / content page
+   ======================================================================= */
+.legal { padding: 70px 0 90px; }
+.legal .wrap { max-width: 860px; }
+.legal h1 { font-weight: 300; text-transform: uppercase; letter-spacing: 2px; color: var(--ink); font-size: clamp(1.8rem,3.5vw,2.4rem); margin: 0 0 10px; }
+.legal h1 + p { color: var(--muted); margin-top: 0; }
+.legal h2 { color: var(--ink); font-weight: 600; font-size: 1.25rem; margin: 40px 0 12px; }
+.legal p { margin: 0 0 16px; }
+.legal__back { display: inline-block; margin-bottom: 30px; font-weight: 500; }
+
+/* =======================================================================
+   Responsive
+   ======================================================================= */
+@media (max-width: 980px) {
+  .leistungen__intro,
+  .ueber__body,
+  .kontakt__grid { grid-template-columns: 1fr; }
+  .services { grid-template-columns: repeat(3,1fr); }
+  .service:nth-child(5n) { border-right: 1px solid var(--line); }
+  .service:nth-child(3n) { border-right: none; }
+  .testimonials__grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 880px) {
+  .topbar .wrap { justify-content: center; }
+  .topbar__info { margin-left: 0; justify-content: center; }
+  /* mobile nav */
+  .nav .wrap { flex-wrap: wrap; }
+  .nav__burger { display: block; }
+  .nav__menu {
+    flex-direction: column; width: 100%; margin: 0; gap: 0;
+    max-height: 0; overflow: hidden; transition: max-height .3s ease;
+  }
+  .nav__toggle:checked ~ .nav__menu { max-height: 420px; }
+  .nav__menu a { padding: 14px 6px; border-top: 1px solid rgba(255,255,255,.15); }
+  .card-blue { max-width: none; }
+  .kontakt__cols { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .section { padding: 60px 0; }
+  .services { grid-template-columns: repeat(2,1fr); }
+  .service:nth-child(3n) { border-right: 1px solid var(--line); }
+  .service:nth-child(2n) { border-right: none; }
+  .hero__body { grid-template-columns: 1fr; }
+  .hero__rule { width: 70px; }
+}
